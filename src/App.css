@@ -1,0 +1,449 @@
+/* --- RESET & GLOBAL --- */
+:root {
+  --challenger-gold: #c8aa6e;
+  --challenger-gold-light: #f0e6d2;
+  --hextech-blue: #0ac8b9;
+  --dark-blue-bg: #091428;
+  --darker-bg: #010a13;
+  --card-bg: #1e2328;
+  --text-primary: #f0e6d2;
+  --text-secondary: #a09b8c;
+  --win-border: #0ac8b9;
+  --win-bg: rgba(10, 200, 185, 0.1);
+  --loss-border: #ff4e50;
+  --loss-bg: rgba(255, 78, 80, 0.1);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--dark-blue-bg);
+  color: var(--text-primary);
+  font-family: "Segoe UI", "Roboto", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+h1, h2 {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--challenger-gold);
+  text-shadow: 0 0 10px rgba(200, 170, 110, 0.3);
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--challenger-gold), transparent);
+  margin: 30px 0;
+  opacity: 0.5;
+}
+
+/* --- SEARCH BAR --- */
+.search-bar-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.search-bar {
+  background: var(--darker-bg);
+  border: 1px solid var(--challenger-gold);
+  padding: 5px;
+  display: flex;
+  gap: 10px;
+  border-radius: 4px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+.search-select, .search-input {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  padding: 10px;
+  font-size: 14px;
+  outline: none;
+}
+
+.search-select {
+  border-right: 1px solid #333;
+  color: var(--challenger-gold);
+}
+
+.search-input {
+  width: 250px;
+}
+
+.search-button {
+  background: linear-gradient(180deg, var(--challenger-gold) 0%, #a08145 100%);
+  border: none;
+  color: var(--darker-bg);
+  font-weight: bold;
+  padding: 0 25px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+
+.search-button:hover {
+  filter: brightness(1.2);
+}
+
+/* --- PROFILE CARD --- */
+.profile-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  margin-bottom: 30px;
+}
+
+.profile-icon-wrapper {
+  position: relative;
+}
+
+.profile-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid var(--challenger-gold);
+}
+
+.level-badge {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--darker-bg);
+  border: 1px solid var(--challenger-gold);
+  color: var(--challenger-gold);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.profile-name {
+  margin: 0;
+  font-size: 24px;
+  color: white;
+}
+
+.tag-line {
+  color: #888;
+  font-weight: normal;
+}
+
+.profile-region {
+  color: var(--hextech-blue);
+  letter-spacing: 1px;
+}
+
+/* --- MATCH CARD (MAIN) --- */
+.matches-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.match-card {
+  background: var(--card-bg);
+  border-radius: 4px;
+  overflow: hidden;
+  border-left: 6px solid #555;
+  transition: transform 0.2s;
+}
+
+.match-card:hover {
+  transform: translateX(5px);
+}
+
+/* Cores de Vitória/Derrota */
+.card-win {
+  border-left-color: var(--win-border);
+  background: linear-gradient(90deg, var(--win-bg) 0%, var(--card-bg) 40%);
+}
+
+.card-loss {
+  border-left-color: var(--loss-border);
+  background: linear-gradient(90deg, var(--loss-bg) 0%, var(--card-bg) 40%);
+}
+
+.match-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 15px;
+}
+
+.match-info-main {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex: 1;
+}
+
+.match-result-text {
+  min-width: 60px;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.card-win .match-result-text { color: var(--win-border); }
+.card-loss .match-result-text { color: var(--loss-border); }
+
+.match-champ-data {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.match-champ-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #333;
+}
+
+.match-spells-runes {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.spells-group, .runes-group {
+  display: flex;
+  gap: 2px;
+}
+
+.spell-img, .rune-main, .rune-sub {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background-color: #000;
+}
+
+.rune-main { border-radius: 50%; background: black; }
+.rune-sub { border-radius: 50%; transform: scale(0.9); }
+
+.match-kda-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 100px;
+}
+
+.champ-name {
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+}
+
+.kda-text {
+  margin: 0;
+  font-size: 13px;
+  color: #ccc;
+  letter-spacing: 0.5px;
+}
+
+.match-items-grid {
+  display: flex;
+  gap: 2px;
+}
+
+.item-box {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  background: #0f1419;
+  border: 1px solid #333;
+}
+
+.details-btn {
+  background: transparent;
+  border: 1px solid #444;
+  color: #888;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.details-btn:hover {
+  background: #333;
+  color: white;
+}
+
+/* --- DETAILS AREA (EXPANDED) --- */
+.details-area {
+  display: flex;
+  border-top: 1px solid #333;
+  padding: 10px;
+  background: rgba(0,0,0,0.2);
+}
+
+.team-column {
+  flex: 1;
+  padding: 0 10px;
+}
+
+.team-column:first-child { border-right: 1px solid #333; }
+
+.team-title {
+  margin: 5px 0 10px 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.blue-team { color: #5a95f5; }
+.red-team { color: #ff5a5e; }
+
+/* --- MINI PLAYER CARD --- */
+.mini-player-card {
+  display: flex;
+  align-items: center;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.mini-player-card:last-child { border-bottom: none; }
+
+/* 1. Campeão */
+.mini-col-champ {
+  position: relative;
+  width: 35px;
+}
+
+.mini-champ-img {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+}
+
+.mini-role-text {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  font-size: 8px;
+  background: black;
+  color: white;
+  padding: 1px;
+  line-height: 1;
+}
+
+/* 2. Feitiços e Runas */
+.mini-col-spells {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-left: 6px;
+  width: 26px;
+}
+
+.mini-spells-row, .mini-runes-row {
+  display: flex;
+  gap: 1px;
+}
+
+.mini-spell-img { width: 12px; height: 12px; border-radius: 2px; }
+.mini-rune-main { width: 12px; height: 12px; border-radius: 50%; background: black; }
+.mini-rune-sub { width: 12px; height: 12px; border-radius: 50%; }
+
+/* 3. Nome e KDA (NO MEIO) */
+.mini-col-info {
+  flex: 1;
+  padding-left: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0; /* Impede overflow do texto */
+}
+
+.mini-name {
+  font-size: 12px;
+  color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100px;
+}
+
+.mini-tag { color: #666; font-size: 10px; }
+.mini-kda { font-size: 11px; color: #999; }
+
+/* 4. Itens (NO FINAL) */
+.mini-col-items {
+  display: flex;
+  gap: 1px;
+  margin-left: 10px;
+  flex-shrink: 0;
+}
+
+.mini-item-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  background: #111;
+  border: 1px solid #333;
+}
+
+/* --- LOAD MORE & HELPERS --- */
+.load-more-container {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.load-more-btn {
+  background: transparent;
+  border: 1px solid var(--hextech-blue);
+  color: var(--hextech-blue);
+  padding: 10px 40px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.load-more-btn:hover {
+  background: var(--hextech-blue);
+  color: var(--darker-bg);
+  box-shadow: 0 0 15px var(--hextech-blue);
+}
+
+.load-more-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error-box {
+  background: rgba(255, 78, 80, 0.2);
+  border: 1px solid #ff4e50;
+  color: #ffcccc;
+  text-align: center;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+}
+
+.loading-spinner, .empty-state {
+  text-align: center;
+  color: #666;
+  margin-top: 40px;
+  font-style: italic;
+}
